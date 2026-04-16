@@ -1,0 +1,125 @@
+/* Галерея: одна крупная слева, две справа; на узких экранах — колонка */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f0f12;
+  --surface: #1a1a20;
+  --text: #e8e6e3;
+  --muted: #8a8680;
+  --accent: #c4a574;
+  --radius: 12px;
+  --shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  --gap: clamp(12px, 2vw, 20px);
+  --max: 1100px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(196, 165, 116, 0.12), transparent 50%),
+    var(--bg);
+}
+
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 56px) clamp(20px, 4vw, 32px) 64px;
+}
+
+.page__header {
+  text-align: center;
+  margin-bottom: clamp(28px, 5vw, 44px);
+}
+
+.page__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.page__subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+@media (min-width: 720px) {
+  .gallery {
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: minmax(280px, 55vh);
+    align-items: stretch;
+  }
+}
+
+.gallery__hero,
+.gallery__item {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.gallery__hero img,
+.gallery__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+.gallery__hero {
+  min-height: 240px;
+}
+
+@media (min-width: 720px) {
+  .gallery__hero {
+    min-height: 0;
+    height: 100%;
+  }
+}
+
+.gallery__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-height: 0;
+}
+
+@media (min-width: 720px) {
+  .gallery__stack {
+    height: 100%;
+  }
+}
+
+.gallery__item {
+  flex: 1;
+  min-height: 160px;
+}
+
+@media (min-width: 720px) {
+  .gallery__item {
+    min-height: 0;
+  }
+}
